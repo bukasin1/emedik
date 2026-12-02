@@ -1,3 +1,5 @@
+# Render Blueprint. DATABASE_URL is entered when the Blueprint is created
+# (a free Neon PostgreSQL connection string works).
 services:
   - type: web
     name: emedik
@@ -6,16 +8,8 @@ services:
     healthCheckPath: /api/health
     envVars:
       - key: DATABASE_URL
-        fromDatabase: { name: emedik-db, property: connectionString }
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: TRUST_PROXY
         value: '1'
-      - key: CORS_ORIGINS
-        value: https://emedik.onrender.com
-
-databases:
-  - name: emedik-db
-    plan: free
-    databaseName: emedik
-    user: emedik

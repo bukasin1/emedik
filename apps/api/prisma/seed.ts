@@ -17,6 +17,13 @@ async function main() {
     brand.demoEmail('ada.obi'),
     brand.demoEmail('stjames'),
   ];
+  if (
+    process.argv.includes('--if-empty') &&
+    (await prisma.user.count({ where: { email: { in: [...demoEmails] } } }))
+  ) {
+    console.log('Demo data already present; skipping seed.');
+    return;
+  }
   const demoHospitals = await prisma.hospital.findMany({
     where: { user: { email: { in: demoEmails } } },
     select: { id: true },

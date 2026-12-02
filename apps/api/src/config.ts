@@ -8,7 +8,7 @@ const envSchema = z.object({
   JWT_EXPIRES_IN: z.string().default('7d'),
   CORS_ORIGINS: z
     .string()
-    .default('http://localhost:5173')
+    .default(process.env.RENDER_EXTERNAL_URL ?? 'http://localhost:5173')
     .transform((v) =>
       v
         .split(',')
