@@ -4,6 +4,8 @@ A full-stack hospital and patient portal. Patients book appointments, read their
 
 **Stack:** React 19 · TypeScript · Vite · TanStack Query · Tailwind CSS 4 · Node.js · Express 5 · PostgreSQL · Prisma · Socket.IO · Zod · Vitest · Playwright · GitHub Actions · Docker
 
+**Live demo:** https://emedik.onrender.com (free hosting, so the first load after a quiet spell can take about a minute).
+
 ![Hospital dashboard](docs/screenshots/hospital-dashboard.png)
 
 > **Demo accounts** (created by `pnpm db:seed`, password `Password123`): `demo.patient@emedik.dev` and `demo.hospital@emedik.dev`. The login page has one-click buttons for both.
