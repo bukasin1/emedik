@@ -20,4 +20,4 @@ WORKDIR /app
 ENV NODE_ENV=production PORT=4000 WEB_DIST_DIR=/app/web
 COPY --from=build /out .
 EXPOSE 4000
-CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && node dist/server.js"]
+CMD ["sh", "-c", "./node_modules/.bin/prisma migrate deploy && node dist/seed.js --if-empty && node dist/server.js"]
